@@ -31,3 +31,6 @@ npm install
 npx expo start
 ```
 Scannez le QR Code avec **Expo Go** ou appuyez sur `w` pour ouvrir dans le navigateur.
+## Démonstration vidéo
+La vidéo de démonstration de l'application CampusPlanner est accessible ici :
+- [Voir la vidéo de démonstration (Google Drive)](https://drive.google.com/file/d/1_Fuc9CtpwZdvHzbkbh0Kg4rsQ4rbtPi5/view?usp=sharing)
