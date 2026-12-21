@@ -7,14 +7,12 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-// دالة مساعدة للحصول على تاريخ اليوم بصيغة YYYY-MM-DD مع إمكانية إضافة أو طرح أيام
 function getDateOffset(days) {
   const d = new Date();
   d.setDate(d.getDate() + days);
   return d.toISOString().split('T')[0];
 }
 
-// التحقق من صحة صيغة التاريخ YYYY-MM-DD
 function isValidDateString(dateStr) {
   if (typeof dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
     return false;
@@ -26,14 +24,13 @@ function isValidDateString(dateStr) {
 
 const VALID_PRIORITIES = ['basse', 'moyenne', 'haute'];
 
-// تخزين في الذاكرة: 8 مهام أولية (3 مكتملة، 5 قيد الإنجاز، من بينها مهمة متأخرة)
 let nextId = 9;
 let tasks = [
   {
     id: '1',
     title: 'Rapport DevOps',
     category: 'DevOps',
-    dueDate: getDateOffset(-2), // متأخرة
+    dueDate: getDateOffset(-2), 
     priority: 'haute',
     completed: false,
   },
@@ -95,7 +92,6 @@ let tasks = [
   },
 ];
 
-// التحقق من بيانات المهمة
 function validateTaskInput(body, isPartial = false) {
   const errors = {};
 
@@ -126,7 +122,6 @@ function validateTaskInput(body, isPartial = false) {
   return errors;
 }
 
-// 1. GET /api/tasks : جلب جميع المهام مع إمكانية البحث والفلترة
 app.get('/api/tasks', (req, res) => {
   const { search, status, priority } = req.query;
   let result = [...tasks];
@@ -149,7 +144,6 @@ app.get('/api/tasks', (req, res) => {
   res.json(result);
 });
 
-// 2. GET /api/tasks/:id : جلب مهمة واحدة
 app.get('/api/tasks/:id', (req, res) => {
   const task = tasks.find((t) => t.id === req.params.id);
   if (!task) {
@@ -158,7 +152,6 @@ app.get('/api/tasks/:id', (req, res) => {
   res.json(task);
 });
 
-// 3. POST /api/tasks : إنشاء مهمة جديدة
 app.post('/api/tasks', (req, res) => {
   const errors = validateTaskInput(req.body, false);
   if (Object.keys(errors).length > 0) {
@@ -178,7 +171,6 @@ app.post('/api/tasks', (req, res) => {
   res.status(201).json(newTask);
 });
 
-// 4. PATCH /api/tasks/:id : تعديل مهمة أو تغيير حالتها
 app.patch('/api/tasks/:id', (req, res) => {
   const index = tasks.findIndex((t) => t.id === req.params.id);
   if (index === -1) {
@@ -204,7 +196,6 @@ app.patch('/api/tasks/:id', (req, res) => {
   res.json(updated);
 });
 
-// 5. DELETE /api/tasks/:id : حذف مهمة
 app.delete('/api/tasks/:id', (req, res) => {
   const index = tasks.findIndex((t) => t.id === req.params.id);
   if (index === -1) {
