@@ -6,7 +6,7 @@ export function getTodayISO(): string {
 
 export function isValidDateString(dateStr: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
-  const date = new Date(dateStr + 'T00:00:00');
+  const date = new Date(dateStr + 'T00:00:00Z');
   if (Number.isNaN(date.getTime())) return false;
   return date.toISOString().split('T')[0] === dateStr;
 }
